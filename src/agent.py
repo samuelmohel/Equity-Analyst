@@ -8,18 +8,16 @@ import google.generativeai as genai
 from src.config import config
 from src.state import ResearchState
 from src.sec_tools import get_latest_10k_risks 
-from src.tools import get_financials, search_web, analyze_risks, get_intrinsic_value
+from src.tools import get_financials, search_web, analyze_risks, get_intrinsic_value, get_price_chart
 
 genai.configure(api_key=config.GEMINI_API_KEY)
 
 class FinancialAgent:
     def __init__(self):
-        # Using Lite models to save quota
         self.model_candidates = [
             "gemini-2.5-flash-lite",      
             "gemini-2.0-flash-lite-001",  
             "gemini-2.0-flash-001",       
-            "gemini-2.5-flash",           
             "gemini-pro"                  
         ]
         self.model = None
@@ -40,20 +38,16 @@ class FinancialAgent:
 
     def _clean_json(self, text):
         text = text.strip()
-        # Try simple JSON load
         try: return json.loads(text)
         except: pass
-        # Try finding JSON block
         match = re.search(r"```json\s*(\{.*?\})\s*```", text, re.DOTALL)
         if match: 
             try: return json.loads(match.group(1))
             except: pass
-        # Try finding raw JSON structure
         match = re.search(r"(\{.*\})", text, re.DOTALL)
         if match: 
             try: return ast.literal_eval(match.group(1))
             except: pass
-
         if not text: return None
         return {"action": "final_answer", "report": text}
 
@@ -72,8 +66,8 @@ class FinancialAgent:
         return default
 
     def _safe_send(self, message):
-        max_retries = 3
-        base_wait = 20
+        max_retries = 2
+        base_wait = 5
         for attempt in range(max_retries):
             try:
                 return self.chat.send_message(message)
@@ -86,17 +80,6 @@ class FinancialAgent:
                     print(f"   ⚠️ Network/Model Error: {e}")
                     time.sleep(5)
         raise Exception("Agent failed to communicate after multiple retries.")
-
-    def _generate_fallback_report(self, state, error_msg):
-        return f"""
-        # FALLBACK REPORT: {state.ticker}
-        (AI generation failed, providing raw data)
-        ## Financials
-        - Price: {state.financials.price}
-        - Market Cap: {state.financials.metrics.market_cap}
-        ## Error Log
-        {error_msg}
-        """
 
     def run(self, ticker: str):
         state = ResearchState(ticker=ticker)
@@ -113,28 +96,40 @@ class FinancialAgent:
         # --- PHASE 2: REASONING ---
         today = datetime.date.today().strftime("%B %d, %Y")
         
-        # --- STRICT SYSTEM PROMPT ---
+        # INJECT DATA HERE
+        financial_summary = f"""
+        - Current Price: ${state.financials.price}
+        - Market Cap: {state.financials.metrics.market_cap}
+        - PE Ratio: {state.financials.metrics.pe_ratio}
+        - Revenue Growth: {state.financials.metrics.revenue_growth}
+        - Revenue (TTM): {state.financials.metrics.revenue_ttm}
+        - Free Cash Flow: {state.financials.metrics.free_cash_flow}
+        """
+        
         system_prompt = f"""
         You are an AUTONOMOUS Wall Street Analyst. Date: {today}. Target: {ticker}
         
-        YOUR GOAL: Write a comprehensive investment memo.
+        KNOWN FINANCIAL DATA:
+        {financial_summary}
+        
+        YOUR GOAL: Write a comprehensive investment memo (HTML format).
         
         AVAILABLE TOOLS:
-        1. search_web(query) -> Returns news. USE THIS FIRST.
-        2. get_latest_10k_risks(ticker) -> Returns SEC risks. USE THIS SECOND.
-        3. analyze_risks(context) -> Summarizes risks.
-        4. get_intrinsic_value(ticker, growth_rate) -> Returns DCF valuation.
+        1. search_web(query) -> Returns news.
+        2. get_latest_10k_risks(ticker) -> Returns SEC risks.
+        3. get_price_chart(ticker) -> Generates a price chart image. USE THIS.
+        4. get_intrinsic_value(ticker, growth_rate) -> Returns DCF valuation. 
+           * Example usage: {{ "action": "get_intrinsic_value", "args": ["0.15"] }} 
+           * Use 0.15 (15%) as the default growth rate unless you find data suggesting otherwise.
         
         STRICT RULES:
-        1. DO NOT ask the user for input. You must decide what to search (e.g., "{ticker} news", "{ticker} earnings").
-        2. You MUST use 'search_web' and 'get_latest_10k_risks' BEFORE generating the final answer.
-        3. OUTPUT FORMAT: You must return ONLY a JSON object. No conversational text.
-        
-        EXAMPLE OUTPUT:
-        {{ "action": "search_web", "args": ["{ticker} news"] }}
+        1. DO NOT ask the user for input.
+        2. You MUST use 'get_price_chart', 'search_web', 'get_latest_10k_risks', AND 'get_intrinsic_value'.
+        3. NEVER use placeholders like "(To be updated)". Use the KNOWN FINANCIAL DATA provided above.
+        4. OUTPUT FORMAT: JSON only.
         
         FINAL OUTPUT FORMAT:
-        {{ "action": "final_answer", "report": "# Investment Memo for {ticker}..." }}
+        {{ "action": "final_answer", "report": "<html>...</html>" }}
         """
         
         try: 
@@ -152,29 +147,33 @@ class FinancialAgent:
                 missing = []
                 if "search_web" not in completed: missing.append("search_web")
                 elif "get_latest_10k_risks" not in completed: missing.append("get_latest_10k_risks") 
+                elif "get_price_chart" not in completed: missing.append("get_price_chart")
                 elif "get_intrinsic_value" not in completed: missing.append("get_intrinsic_value")
                 
                 if not missing:
                     instruction = "Analysis complete. Review all data gathered and generate the Final Report JSON."
                 else:
-                    instruction = f"MANDATORY NEXT STEP: You have not used '{missing[0]}' yet. Call it now."
+                    # Explicitly tell it what to do to avoid confusion
+                    next_tool = missing[0]
+                    if next_tool == "get_intrinsic_value":
+                        instruction = f"MANDATORY NEXT STEP: Call {{ 'action': 'get_intrinsic_value', 'args': ['0.15'] }} to check valuation."
+                    else:
+                        instruction = f"MANDATORY NEXT STEP: You have not used '{next_tool}' yet. Call it now."
                 
                 response = self._safe_send(instruction)
                 
                 # --- RESPONSE HANDLING ---
                 if not response or not response.text:
                     print("   ⚠️ CRITICAL: Empty response.")
-                    return self._generate_fallback_report(state, "Empty model response.")
+                    return "Error: Empty response"
                 
                 decision = self._clean_json(response.text)
                 
                 if not decision:
-                    # If model just talks, force it back to JSON
                     print(f"   ⚠️ Model talked instead of acting. Retrying...")
-                    response = self._safe_send("ERROR: You must return JSON only. Example: { \"action\": \"search_web\", \"args\": [\"TSLA news\"] }")
+                    response = self._safe_send("ERROR: Return JSON only. Example: { \"action\": \"search_web\", \"args\": [\"TSLA news\"] }")
                     decision = self._clean_json(response.text)
-                    if not decision:
-                         return self._generate_fallback_report(state, "Model refused to output JSON.")
+                    if not decision: return "Error: Model refused JSON."
 
                 action = decision.get("action")
                 args = decision.get("args", [])
@@ -184,7 +183,6 @@ class FinancialAgent:
                 if action == "final_answer":
                     report_text = decision.get("report", "")
                     if len(report_text) < 100:
-                        # If report is short/empty, it failed.
                         print("   ⚠️ Report too short, treating as failure.")
                         continue
                     return report_text
@@ -203,22 +201,25 @@ class FinancialAgent:
                     elif action == "get_latest_10k_risks":
                         result = get_latest_10k_risks(ticker)
 
+                    elif action == "get_price_chart":
+                        result = get_price_chart(ticker)
+
                     elif action == "analyze_risks":
                         context = f"Risks for {ticker}"
                         result = str(analyze_risks(context))
 
                     elif action == "get_intrinsic_value":
                         growth = self._extract_growth_rate(args)
-                        
                         # SAFETY MATH
                         revenue = state.financials.metrics.revenue_ttm or 0.0
                         market_cap = state.financials.metrics.market_cap or 0.0
                         price = state.financials.price or 1.0 
+                        fcf = state.financials.metrics.free_cash_flow
 
                         result = get_intrinsic_value(
                             ticker, 
                             price, 
-                            revenue * 0.15,
+                            fcf,
                             market_cap / max(price, 1),
                             growth_rate=growth
                         )
@@ -239,4 +240,4 @@ class FinancialAgent:
                 traceback.print_exc()
                 time.sleep(5)
                 
-        return self._generate_fallback_report(state, "Analysis Timed Out.")
+        return "Analysis Timed Out."
