@@ -1,6 +1,6 @@
 # 🦅 Quantum | AI Equity Research Agent
 
-**An autonomous financial analyst powered by Google Gemini 2.0 Flash.**
+**An autonomous financial analyst powered by Google Gemini-2.5-flash-lite.**
 
 Quantum is an AI-powered research engine that acts as an autonomous "Junior Analyst." It takes a stock ticker (e.g., NVDA, TSLA) as input, performs a comprehensive multi-step analysis, and generates a professional investment memo (PDF) complete with valuation models, risk assessments, and technical charts.
 
@@ -26,7 +26,7 @@ Quantum is an AI-powered research engine that acts as an autonomous "Junior Anal
 ## 🛠️ Tech Stack
 
 * **Core Logic:** Python 3.10+
-* **AI Model:** Google Gemini 2.0 Flash (via `google-genai`)
+* **AI Model:** Google Gemini-2.5-flash-lite (via `google-genai`)
 * **Data Sources:** Yahoo Finance (`yfinance`), DuckDuckGo (`ddgs`), SEC EDGAR
 * **Interface:** Streamlit
 * **Reporting:** `xhtml2pdf` (HTML to PDF conversion)

@@ -1,55 +1,43 @@
+import warnings
+warnings.filterwarnings("ignore")
+
 import json
 import time
 import re
 import datetime
-import traceback
 import ast
 import google.generativeai as genai
 from src.config import config
 from src.state import ResearchState
-from src.sec_tools import get_latest_10k_risks 
-from src.tools import get_financials, search_web, analyze_risks, get_intrinsic_value, get_price_chart
+from src.tools import get_financials, search_web, get_intrinsic_value, get_price_chart, get_latest_10k_risks
 
 genai.configure(api_key=config.GEMINI_API_KEY)
 
 class FinancialAgent:
     def __init__(self):
-        self.model_candidates = [
-            "gemini-2.5-flash-lite",      
-            "gemini-2.0-flash-lite-001",  
-            "gemini-2.0-flash-001",       
-            "gemini-pro"                  
-        ]
+        # Using the fast Flash model
+        self.model_name = "gemini-2.5-flash-lite" 
         self.model = None
         self.chat = None
         self._connect_to_model()
 
     def _connect_to_model(self):
-        for model_name in self.model_candidates:
-            print(f"   🔌 Connecting to: {model_name}...")
-            try:
-                self.model = genai.GenerativeModel(model_name)
-                self.chat = self.model.start_chat(history=[])
-                print(f"   ✅ Connected to {model_name}.")
-                return
-            except Exception as e:
-                print(f"   ❌ Failed to connect to {model_name}: {e}")
-        print("   ❌ CRITICAL: Could not connect to any Gemini model.")
+        try:
+            self.model = genai.GenerativeModel(self.model_name)
+            self.chat = self.model.start_chat(history=[])
+            print(f"   ✅ Connected to {self.model_name}.")
+        except Exception as e:
+            print(f"   ❌ Connection Error: {e}")
 
     def _clean_json(self, text):
         text = text.strip()
         try: return json.loads(text)
         except: pass
         match = re.search(r"```json\s*(\{.*?\})\s*```", text, re.DOTALL)
-        if match: 
-            try: return json.loads(match.group(1))
-            except: pass
+        if match: return json.loads(match.group(1))
         match = re.search(r"(\{.*\})", text, re.DOTALL)
-        if match: 
-            try: return ast.literal_eval(match.group(1))
-            except: pass
-        if not text: return None
-        return {"action": "final_answer", "report": text}
+        if match: return ast.literal_eval(match.group(1))
+        return None
 
     def _extract_growth_rate(self, args):
         default = 0.15
@@ -66,178 +54,137 @@ class FinancialAgent:
         return default
 
     def _safe_send(self, message):
-        max_retries = 2
-        base_wait = 5
+        max_retries = 3
         for attempt in range(max_retries):
             try:
                 return self.chat.send_message(message)
             except Exception as e:
-                if "429" in str(e) or "quota" in str(e).lower():
-                    wait = base_wait * (attempt + 1)
-                    print(f"   ⏳ Quota Hit. Cooling down for {wait}s...")
-                    time.sleep(wait)
-                else:
-                    print(f"   ⚠️ Network/Model Error: {e}")
-                    time.sleep(5)
-        raise Exception("Agent failed to communicate after multiple retries.")
+                time.sleep(2)
+        return None
 
     def run(self, ticker: str):
         state = ResearchState(ticker=ticker)
-        print(f"🤖 [AGENT]: Starting Robust Analysis for {ticker}...")
+        print(f"🤖 [AGENT]: Starting Deep Dive for {ticker}...")
         
-        # --- PHASE 1: DATA ---
+        # --- PHASE 1: DATA GATHERING ---
         try:
-            print(f"⚡ [AUTO]: Fetching Financials...")
+            print(f"⚡ [AUTO]: Fetching Financials & Quality Metrics...")
             fin_data = get_financials(ticker)
             state.update_financials(fin_data)
         except Exception as e:
-            return f"Aborted. Data Error: {e}"
+            return {"error": f"Data Error: {e}"}
 
         # --- PHASE 2: REASONING ---
         today = datetime.date.today().strftime("%B %d, %Y")
+        metrics = state.financials.metrics
         
-        # INJECT DATA HERE
         financial_summary = f"""
-        - Current Price: ${state.financials.price}
-        - Market Cap: {state.financials.metrics.market_cap}
-        - PE Ratio: {state.financials.metrics.pe_ratio}
-        - Revenue Growth: {state.financials.metrics.revenue_growth}
-        - Revenue (TTM): {state.financials.metrics.revenue_ttm}
-        - Free Cash Flow: {state.financials.metrics.free_cash_flow}
+        MARKET DATA:
+        - Price: ${state.financials.price}
+        - Market Cap: ${metrics.market_cap:,.0f}
+        
+        QUALITY METRICS (BUFFETT TEST):
+        - ROE: {metrics.return_on_equity * 100:.2f}% (Target: >15%)
+        - Net Margin: {metrics.net_profit_margin * 100:.2f}% (Target: >20%)
+        - Debt/Equity: {metrics.debt_to_equity:.2f} (Target: <0.5)
+        
+        VALUATION DATA:
+        - PE Ratio: {metrics.pe_ratio}
+        - Free Cash Flow: ${metrics.free_cash_flow:,.0f}
         """
         
         system_prompt = f"""
-        You are an AUTONOMOUS Wall Street Analyst. Date: {today}. Target: {ticker}
+        You are a SENIOR ANALYST. Date: {today}. Target: {ticker}
         
-        KNOWN FINANCIAL DATA:
+        DATA:
         {financial_summary}
         
-        YOUR GOAL: Write a comprehensive investment memo (HTML format).
+        GOAL:
+        Perform a deep analysis. You MUST output a structured JSON decision at the end.
         
-        AVAILABLE TOOLS:
-        1. search_web(query) -> Returns news.
-        2. get_latest_10k_risks(ticker) -> Returns SEC risks.
-        3. get_price_chart(ticker) -> Generates a price chart image. USE THIS.
-        4. get_intrinsic_value(ticker, growth_rate) -> Returns DCF valuation. 
-           * Example usage: {{ "action": "get_intrinsic_value", "args": ["0.15"] }} 
-           * Use 0.15 (15%) as the default growth rate unless you find data suggesting otherwise.
+        TOOLS:
+        1. search_web(query)
+        2. get_latest_10k_risks(ticker)
+        3. get_price_chart(ticker)
+        4. get_intrinsic_value(ticker, growth_rate) -> Returns Bear/Base/Bull scenarios.
         
-        STRICT RULES:
-        1. DO NOT ask the user for input.
-        2. You MUST use 'get_price_chart', 'search_web', 'get_latest_10k_risks', AND 'get_intrinsic_value'.
-        3. NEVER use placeholders like "(To be updated)". Use the KNOWN FINANCIAL DATA provided above.
-        4. OUTPUT FORMAT: JSON only.
+        IMPORTANT HTML INSTRUCTION:
+        When generating the 'report' HTML, you MUST include the price chart image using this specific tag:
+        <img src="{ticker}_chart.png" style="width:100%; max-width:600px; border:1px solid #ddd; border-radius:5px; margin: 10px 0;">
         
-        FINAL OUTPUT FORMAT:
-        {{ "action": "final_answer", "report": "<html>...</html>" }}
+        OUTPUT FORMAT (FINAL ANSWER):
+        Your 'final_answer' MUST be a JSON object with TWO parts: 
+        1. 'report': The full HTML investment memo.
+        2. 'data': Structured metrics for the Portfolio Manager.
+        
+        Example:
+        {{
+            "action": "final_answer",
+            "report": "<html>... <img src='{ticker}_chart.png'> ...</html>",
+            "data": {{
+                "quality_score": 8,
+                "verdict": "BUY",
+                "risk_level": "Medium",
+                "conviction": "High"
+            }}
+        }}
         """
         
-        try: 
-            time.sleep(2) 
-            self._safe_send(system_prompt)
-        except Exception as e: 
-            return f"Init Failed: {e}"
+        try: self._safe_send(system_prompt)
+        except: return {"error": "Init Failed"}
         
         completed = set()
         steps = 0
         
         while steps < 12: 
             try:
-                # FORCE THE ORDER (Logic Hardening)
-                missing = []
-                if "search_web" not in completed: missing.append("search_web")
-                elif "get_latest_10k_risks" not in completed: missing.append("get_latest_10k_risks") 
-                elif "get_price_chart" not in completed: missing.append("get_price_chart")
-                elif "get_intrinsic_value" not in completed: missing.append("get_intrinsic_value")
-                
-                if not missing:
-                    instruction = "Analysis complete. Review all data gathered and generate the Final Report JSON."
+                # Guided sequence to ensure chart and valuation are always done
+                if "get_intrinsic_value" not in completed:
+                    instruction = "MANDATORY: Call get_intrinsic_value with args ['0.15'] to get the valuation range."
+                elif "search_web" not in completed:
+                    instruction = f"Search for '{ticker} moat and competitive advantage' and '{ticker} growth sustainability'."
+                elif "get_price_chart" not in completed:
+                    instruction = "Generate the price chart."
                 else:
-                    # Explicitly tell it what to do to avoid confusion
-                    next_tool = missing[0]
-                    if next_tool == "get_intrinsic_value":
-                        instruction = f"MANDATORY NEXT STEP: Call {{ 'action': 'get_intrinsic_value', 'args': ['0.15'] }} to check valuation."
-                    else:
-                        instruction = f"MANDATORY NEXT STEP: You have not used '{next_tool}' yet. Call it now."
-                
+                    instruction = "Analysis complete. Generate the FINAL JSON with the HTML Report (don't forget the <img> tag) and the Structured Data."
+
                 response = self._safe_send(instruction)
-                
-                # --- RESPONSE HANDLING ---
-                if not response or not response.text:
-                    print("   ⚠️ CRITICAL: Empty response.")
-                    return "Error: Empty response"
+                if not response: return {"error": "AI Silent"}
                 
                 decision = self._clean_json(response.text)
-                
-                if not decision:
-                    print(f"   ⚠️ Model talked instead of acting. Retrying...")
-                    response = self._safe_send("ERROR: Return JSON only. Example: { \"action\": \"search_web\", \"args\": [\"TSLA news\"] }")
-                    decision = self._clean_json(response.text)
-                    if not decision: return "Error: Model refused JSON."
+                if not decision: continue
 
                 action = decision.get("action")
-                args = decision.get("args", [])
                 
-                print(f"🤖 [DECISION]: {action}")
-
                 if action == "final_answer":
-                    report_text = decision.get("report", "")
-                    if len(report_text) < 100:
-                        print("   ⚠️ Report too short, treating as failure.")
-                        continue
-                    return report_text
+                    return {
+                        "report": decision.get("report", ""),
+                        "data": decision.get("data", {}),
+                        "ticker": ticker
+                    }
 
-                if action in completed:
-                    print(f"   ⚠️ Skipping duplicate: {action}")
-                    continue
+                if action in completed: continue
 
-                # --- EXECUTION ---
+                # Execution
                 result = "Error"
+                args = decision.get("args", [])
                 try:
-                    if action == "search_web":
-                        q = args[0] if args else f"{ticker} news"
-                        result = search_web(q[:50]) 
-                    
-                    elif action == "get_latest_10k_risks":
-                        result = get_latest_10k_risks(ticker)
-
-                    elif action == "get_price_chart":
-                        result = get_price_chart(ticker)
-
-                    elif action == "analyze_risks":
-                        context = f"Risks for {ticker}"
-                        result = str(analyze_risks(context))
-
+                    if action == "search_web": result = search_web(args[0] if args else ticker)
+                    elif action == "get_latest_10k_risks": result = get_latest_10k_risks(ticker)
+                    elif action == "get_price_chart": result = get_price_chart(ticker)
                     elif action == "get_intrinsic_value":
                         growth = self._extract_growth_rate(args)
-                        # SAFETY MATH
-                        revenue = state.financials.metrics.revenue_ttm or 0.0
-                        market_cap = state.financials.metrics.market_cap or 0.0
-                        price = state.financials.price or 1.0 
-                        fcf = state.financials.metrics.free_cash_flow
-
-                        result = get_intrinsic_value(
-                            ticker, 
-                            price, 
-                            fcf,
-                            market_cap / max(price, 1),
-                            growth_rate=growth
-                        )
-                except Exception as tool_err:
-                    print(f"   ❌ Tool Failed: {tool_err}")
-                    result = f"Tool Error: {tool_err}"
+                        price = state.financials.price or 1.0
+                        # Avoid div by zero
+                        cap = state.financials.metrics.market_cap or 1000000
+                        shares = cap / price
+                        result = get_intrinsic_value(ticker, price, state.financials.metrics.free_cash_flow, shares, growth_rate=growth)
+                except Exception as e: result = str(e)
 
                 completed.add(action)
-                
-                # Feed result back to Brain
-                result_str = str(result)
-                snippet = result_str[:2000] + "..." if len(result_str) > 2000 else result_str
-                self._safe_send(f"OUTPUT from {action}: {snippet}")
+                self._safe_send(f"TOOL OUTPUT ({action}): {str(result)[:2000]}")
                 steps += 1
                 
-            except Exception as e:
-                print(f"   ⚠️ Loop Error: {e}")
-                traceback.print_exc()
-                time.sleep(5)
+            except: time.sleep(1)
                 
-        return "Analysis Timed Out."
+        return {"error": "Timeout"}
