@@ -19,10 +19,17 @@ def get_financials(ticker: str):
             roe = info.get('returnOnEquity', 0.0)
             net_margin = info.get('profitMargins', 0.0)
             
-            # SAFE DEBT HANDLING (Your Fix)
-            de = info.get('debtToEquity', 0.0)
-            if de is None: de = 0.0
-            if de > 5: de = de / 100.0  
+            # --- THE FINAL DEBT FIX ---
+            # We handle every possible format (String, Int, Float)
+            raw_de = info.get('debtToEquity', 0.0)
+            try:
+                de = float(raw_de) # Force to number
+            except:
+                de = 0.0
+            
+            # If 152 => 1.52. If 0.8 => 0.8.
+            if de > 5: 
+                de = de / 100.0
             
         except:
             pe, fcf, roe, net_margin, de = 0.0, 0.0, 0.0, 0.0, 0.0
@@ -41,28 +48,35 @@ def get_financials(ticker: str):
 
 def get_price_chart(ticker: str):
     print(f"   📈 Generating Chart for {ticker}...")
-    try:
-        stock = yf.Ticker(ticker)
-        hist = stock.history(period="1y", timeout=5) 
-        if hist.empty: return "Error: No price history."
+    
+    # RETRY LOGIC: Try twice if the first time fails
+    for attempt in range(2):
+        try:
+            stock = yf.Ticker(ticker)
+            hist = stock.history(period="1y", timeout=10) 
             
-        plt.figure(figsize=(10, 5))
-        plt.plot(hist.index, hist['Close'], color='#0044CC', linewidth=2) 
-        plt.title(f"{ticker} 1-Year Performance")
-        plt.grid(True, linestyle='--', alpha=0.3)
-        plt.ylabel("Price ($)")
-        
-        # Save absolute path to fix PDF issues
-        filename = f"{ticker}_chart.png"
-        abs_path = os.path.abspath(filename)
-        
-        if os.path.exists(abs_path): os.remove(abs_path)
-        plt.savefig(abs_path, bbox_inches='tight')
-        plt.close()
-        
-        return f"Chart generated. Image saved at: {abs_path}"
-    except Exception as e:
-        return f"Chart Error: {e}"
+            if hist.empty: 
+                if attempt == 0: continue # Try again
+                return "Error: No price history found."
+                
+            plt.figure(figsize=(10, 5))
+            plt.plot(hist.index, hist['Close'], color='#0044CC', linewidth=2) 
+            plt.title(f"{ticker} 1-Year Price History") # Explicitly "Price History" (Line Chart)
+            plt.grid(True, linestyle='--', alpha=0.3)
+            plt.ylabel("Price ($)")
+            
+            # ABSOLUTE PATH (Critical for PDF)
+            filename = f"{ticker}_chart.png"
+            abs_path = os.path.abspath(filename)
+            
+            if os.path.exists(abs_path): os.remove(abs_path)
+            plt.savefig(abs_path, bbox_inches='tight')
+            plt.close()
+            
+            return f"Chart generated. Image saved at: {abs_path}"
+        except Exception as e:
+            if attempt == 1: return f"Chart Error: {e}"
+            time.sleep(1)
 
 def search_web(query: str):
     print(f"   🌍 Searching: {query[:30]}...")

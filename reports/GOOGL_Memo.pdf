@@ -17,7 +17,7 @@ endobj
 endobj
 4 0 obj
 <<
-/Contents 21 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 20 0 R /Resources <<
+/Contents 15 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 14 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 /Trans <<
 
@@ -27,140 +27,90 @@ endobj
 endobj
 5 0 obj
 <<
-/Contents 22 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 20 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/Outlines 7 0 R /PageMode /UseNone /Pages 14 0 R /Type /Catalog
 >>
 endobj
 6 0 obj
 <<
-/Outlines 8 0 R /PageMode /UseNone /Pages 20 0 R /Type /Catalog
+/Author () /CreationDate (D:20260130113947+01'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20260130113947+01'00') /Producer (xhtml2pdf <https://github.com/xhtml2pdf/xhtml2pdf/>) 
+  /Subject () /Title () /Trapped /False
 >>
 endobj
 7 0 obj
 <<
-/Author () /CreationDate (D:20260130110648+01'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20260130110648+01'00') /Producer (xhtml2pdf <https://github.com/xhtml2pdf/xhtml2pdf/>) 
-  /Subject () /Title (Google \(GOOGL\) Investment Analysis - January 30, 2026) /Trapped /False
+/Count 2 /First 8 0 R /Last 8 0 R /Type /Outlines
 >>
 endobj
 8 0 obj
 <<
-/Count 3 /First 9 0 R /Last 9 0 R /Type /Outlines
+/Count -5 /Dest [ 4 0 R /Fit ] /First 9 0 R /Last 13 0 R /Parent 7 0 R /Title (GOOGL Analysis - January 30, 2026)
 >>
 endobj
 9 0 obj
 <<
-/Count -7 /Dest [ 4 0 R /Fit ] /First 10 0 R /Last 19 0 R /Parent 8 0 R /Title (Alphabet Inc. \(GOOGL\) - Senior Analyst Investment Memo)
+/Dest [ 4 0 R /Fit ] /Next 10 0 R /Parent 8 0 R /Title (Key Metrics:)
 >>
 endobj
 10 0 obj
 <<
-/Dest [ 4 0 R /Fit ] /Next 11 0 R /Parent 9 0 R /Title (Executive Summary)
+/Dest [ 4 0 R /Fit ] /Next 11 0 R /Parent 8 0 R /Prev 9 0 R /Title (Intrinsic Value Estimation \(Discount Rate: 0.15\):)
 >>
 endobj
 11 0 obj
 <<
-/Dest [ 4 0 R /Fit ] /Next 12 0 R /Parent 9 0 R /Prev 10 0 R /Title (Market Data)
+/Dest [ 4 0 R /Fit ] /Next 12 0 R /Parent 8 0 R /Prev 10 0 R /Title (Analysis:)
 >>
 endobj
 12 0 obj
 <<
-/Dest [ 4 0 R /Fit ] /Next 13 0 R /Parent 9 0 R /Prev 11 0 R /Title (Quality Metrics \(Buffett Test\))
+/Dest [ 4 0 R /Fit ] /Next 13 0 R /Parent 8 0 R /Prev 11 0 R /Title (Alphabet Inc. \(GOOGL\) demonstrates strong financial health. The ROE of 35.45% indicates effective profitability and efficient utilization of shareholder capital. The Debt/Equity ratio of 0.11 is well within the acceptable threshold of less than 0.5, signifying a low level of financial leverage and a sound balance sheet. The significant market capitalization underscores GOOGL's dominant position in the technology sector and its substantial investor backing. The combination of solid profitability and low financial risk presents a favorable outlook. Comparing the current price of $338.25 to the intrinsic value estimates: )
 >>
 endobj
 13 0 obj
 <<
-/Dest [ 4 0 R /Fit ] /Next 14 0 R /Parent 9 0 R /Prev 12 0 R /Title (Valuation Data)
+/Dest [ 4 0 R /Fit ] /Parent 8 0 R /Prev 12 0 R /Title (Recommendation:)
 >>
 endobj
 14 0 obj
 <<
-/Dest [ 4 0 R /Fit ] /Next 15 0 R /Parent 9 0 R /Prev 13 0 R /Title (Price Chart)
+/Count 1 /Kids [ 4 0 R ] /Type /Pages
 >>
 endobj
 15 0 obj
 <<
-/Count -3 /Dest [ 4 0 R /Fit ] /First 16 0 R /Last 18 0 R /Next 19 0 R /Parent 9 0 R 
-  /Prev 14 0 R /Title (Analysis)
->>
-endobj
-16 0 obj
-<<
-/Dest [ 4 0 R /Fit ] /Next 17 0 R /Parent 15 0 R /Title (Financial Health & Profitability)
->>
-endobj
-17 0 obj
-<<
-/Dest [ 4 0 R /Fit ] /Next 18 0 R /Parent 15 0 R /Prev 16 0 R /Title (Valuation & Intrinsic Value)
->>
-endobj
-18 0 obj
-<<
-/Dest [ 5 0 R /Fit ] /Parent 15 0 R /Prev 17 0 R /Title (Risks and Opportunities)
->>
-endobj
-19 0 obj
-<<
-/Dest [ 5 0 R /Fit ] /Parent 9 0 R /Prev 15 0 R /Title (Conclusion)
->>
-endobj
-20 0 obj
-<<
-/Count 2 /Kids [ 4 0 R 5 0 R ] /Type /Pages
->>
-endobj
-21 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2005
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1525
 >>
 stream
-Gb"/(gN)%,&:O:SlpI5o*?$8L&]m_E1JVDkmNcrAB\F9;5SPK;+[H83jX=Kn"\?hfc!aL11RYLZ8JFHAcL)`)^dAGm^8UqQ97U)l3'*m$"6ber7O3Tb><(m9IG2<O2f5`.;A)I4W!>m0PH5Qsm!Gq(_I7eGA4`-m.GX9`iC.ere0d'Yr=JfOrZlJUK@l3+F;if?0MQ!aJ->8S)T2Po0qGNL2fLBj!n[<^(Dg_&Y7KP&5&_r#"ilc@F)BZE>apmL"7LJ;*C0X3kl5D2\9)%^DXf"Z8/U:$2I@(]ZnPR08P%QnSKjBSH'&[$JaZn\rYoJE98CIj\8C)X5FJU@RR?:c&GSPp1YS4Z3-d?fD(IUG?4M-k\3Z0D=Vu%1Ml>V`=bE3+J7^6I&;MNj*&AM[fG4\W4?<5]o@f!<LC\N1@ViYcm)9k4WLnW&Ug9%II>NRcZ)8OMInTDqNXq8m;B(<0d\*U+NAM^`a^d#+!>E`c1[uT[0ZA(MQ2&4O0UMtBSF`JZ'4Io@OYCSo$=W)4j:E0hBTfD6F0QXf!j-Ih'@%&<re+d.3G!716JhudIu%/U/OmUGYI0HsCFH5,00IU+XV>daRPU451dtCT4ZCs^\HgSU$R9U]&-d"`(6">EUY=4T_cTntAjYDt@4'V/lKJjc*J0AB$)p?'1KN!FRk3lY#,ZNKg<ga,p6Pru`X^W\H!m]a[8N"a!hHA]n14uH)gkfE!1Q^qWs2M=J-/8bBIs^=JSeDh0I@\ifT0#PekkH),fWuflgYhX9`q8ocl6SUc%?HUNdXF5rFpt?d*%7o3%-tn$YCm=jMOHV)rZ)lTg*"XH-(^B/]JDjShk(!T1"OhS7-Lj(1q'6_63';JZ!C%!0JZEU8b"p\RqWC*b)WPQf;U6M25q2>[S4C<jUB2%9!UhdnM=3(`41n(DFb".+ZtC]9IE/>@C(.+PU5*FuTHY1%c,+&(Xt9'j[>,6BbDkN[KVMo>-S.i4@=4VS6rYptg%26Y1CQ8Eg'(^9)sP]C*7afd6Yhf(N;C^,eXR(:gf&I4--(`1AL;6^M\1&E5Gc,d-aua#BDg%/E*r/<0)0Nn\RmV'K5Sgob_PP3k,r@Wa9@(H3kY/%:Z(B0@mU@Li_;ZDdM^k"]V#.#.8C7=064jg&K9omFf"0uu4)c`cW]L`6GEXT-lW?)p\aV!-G\jBXS5MW;j:2-[r>VqT#%hS6W]\N\Y8:*4F4UKNYdrPP!jmE0`f'TMaQ)KYK_I`HT_mCleO$OF6CCNgf",<^$k$R%4Tko,>$9o-Qg:1:[OMllYdN<0,UKSLrepeMUV%0aU",lXRjKK"9dNgb"8Pll9+::E%;2qN^!`D8VK%1db>ajLCsQ/+$)J)B*GI+)+V6oWI4I9`M\5<=?G$grAM;L#84[!V(-[ik?8ZpqN1BCf)BNa$$WJQ'4hrk@3.ial9P,r,(3:]H[7:<AJ_&uIl]F*"gtn9VrNB14MY8,a$uFN:Lue/=\sOc2IH<[;Z#-L:7(qhJ&,J-CTY:o/iJb_LmmpP2]8i&SHbYKq@18ZcJ#+O7/^Ou1)<]n7SU<`S13K@Q_*^9plTVldD7.RZ0='U+(A)ceD'mNbu`nST0.RbSD%K3AbqdWq[jMC+;=TNBuKZPJuE+,rZ@\BO,q@QEI`%T^9T\'Y6.b78-n1:M!:f8-7<;O=3*#(.kq.$n2FP$DY-MoIsNH]L[i];>BbS1g[0H^8l18/#5SIfsulpLIC<XtTA)enIs.<:Cl+hPulQUT!\.;`r5A`RlZZ%0^,&A]`SWTb9.6XkIW;P<8_cLdWp`4#OL4WEVO>g1;,'8pUj\2$u3Kb)L@L\0c1B8=b"C5>Vk?dGB`pNV&Fp6c2n194INun7&>eIQOP:jJ_HSA`M3RqCfIX/Tp/.hO:l)%t!^j-F8P4A7o\qr\[C_LC,2AUd3;5=mu,JknRjRD?2Z[T$K_f^6LRf8BF';H9YmFm"9t.+_VoDFPhb8jJQNS>ngL1&5s\:il2PFhLBEC1Cs~>endstream
-endobj
-22 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1520
->>
-stream
-Gau0B9lK&M&A@7.bb7;8Kqhfnrou(@[)&IE"PXjI9.mS>95GkO92]s3n,%i;A7lP\7Y)bD@7ZpI)pWek'@RA>EVRfuU0fkOoC"EQ$#Oi"B2M-fch,uSk1e,sr5Z_?A/1ro,$WE7]o(rTRNhIBK)%N$f):3Ll^2SMr^jJeV/\8g_jeDkAdk)+3fDG*S2LhqEJ4'O``SSTSAELfT.Oc_W?gSr[8M?dKRK#T>,u[8Ak,(]l&&u9,AdpTRq?<7(YedW>?U!Ckq$so+hT@>.i^>7QdX_?m8Qi-;0RGcCc746Z\ULSP.@_HV=T^p-2a"g?>;ML?]cJoXjQ58gAF[7T4h,+F5Z6,F\V1ed8RtSX>9SbE(UAf%Uk@%P4>rcY*CWW`e)h6(7J=mQ0B9=,F-3F?mp%D'p(iN%#M+>bHSf`$6+kjU7+F1aG$](Qc'040nm!5SI0F'\HQs6;@BO!T@$8.*;_;pUm]Z);Df5h;QCgYil&Ge`3mU[&1)(Ss!U&J[A0F;05N)J7MOKG+$K'&RXGJnqJq-[Bc>7%pUE%eVp!])6%#+IJN$.7&%kL'3.Au=5F$Qs.UCCggO^02<aJ@A2*A*`E>@#2_HTL1CKUOj4G"':.5p\2&ZCU7m(kbnEPOW=]0cL;/`+HU(9QISc:d.Y6ap[7,K,Kn-BI\;).3KoeV[-<HlR'^5'_Q=03Zr!_&8gNI5G?,mQfOD1eJ/#,1/[oKdr>m;+7aVegnePk^?qJ?#Q8M4cp!GSsYN4HXfYRi+$W8@S3@G+^h2j\[tXR)RA^V73]4\NDu>pd(cuck]2_9P_UZTG;Y?=ek=a_XXk@7)A/!Eod&e&3&W+X4"]`m6PtGhf]0&L"O)^;eeS+U2%HOg8'^$X]cfLrcKp'&R`qTZH35#/E^U]fY*S/nM50EP*l[FnNrLaR]jf<%\+ePhV#LX7r]2hn/'G(2OP2G]MFlcDLJHoqW,&Bks)]s'/e75tI8e#Q2TG7r`3eQJ6,^=@3hfF.LN\<l,?_MaUhaNOEhSO]31/c1Oj!"A+5["@?]bo1F)ne*Jo?if&.nd<SC<dB-!XdC]A[eO/N1k9_K,HR2gi>'2>lhFMZlM<`#"sUL,[GEYFKPP-1Q:=oIGo%fkNOU%.DUiF<sP6%lY!(L?gi>h::`L=VN7L`IF@J/t$qgmsdd52dH9`DCYa-e)TNgiSje-j+hTY;PhP$p0/nZjc=s(66CRMZ;d5uSkM4*5<=OkE;q9;=C<@6;lbLn_:k7l44EF</FVbRkFq#p7u6(Kb+4?B/&YQbBKmI.W2+i"4rt-PiBd14cFJF`1CX.T,ED8^*MP9i#k'>Y'#'0EQ7WI+Lr%,h?p^d=lf,uCZ?,RoN#^`SERYQ.W%b"e!7UHeTg%@0=Mq-;k_=q1S.1*Vi]`nGSf5VDZo39Y$^.i#ZOK5;Y+cq(/YsM7EFtYOh[A>@>"LOtU9At2\,u/eMmJL["3^,e&o'#>oI>W,Ol/ZXX@.VEO>l&3YiF<?pS6%_#2\C@$i6]hIfUhLH"$~>endstream
+Gb!Sj?#SIU'Re<2\.9OE":c[A>K'p;1bI.`aHCfN#3:K(Bq(#SW[)0%qt7RsCr_S'67FZt.?)32piZ#8QfhT\!Ih!I?VUVSqJcG*!Y(hf!ZI7>qOc]GJ+Vjd(B<T=G*nIA:?*%o+sBAn;I$gg9]9g`L(mdTLH3S>E+?ICM["ih;%Q$C$8`nt:;b!jFT+IG@o8gDmejkMoGETQgt[;P"E,Te(.K-#K9&\a9J7LqH4U9hH34&[TRZ7"hKl-0#6:Y*ahf;f#WPVD,gMt_/kANkS0f:r7.StTC]WQu'L'A1$X^\^DRCn;S'KC?N.c0b*J1^'.!%Wo)OIRbpu;a;BT;!/_!sS41(O^(OXu;.q-3Ae9(:C-M"Yg+m;gCjh(BYK\[:iV#0Yb/2i^(V+/11(opo6A,#T,YNePeQ5B%!sXPQH5g^B"H=+j-u8s<QnG;%Q%+PH(]M*#So/O;t<qU,Y]JG\B=S#cFM4krF3M3B#Co+>LYIXTc:NXtLPP);>5L"\ls8g6]qqFlsTOFG44jSn4EGhG/%bsN,mY6agEkh`^8c'(V]n-?!4%TgZ-W=)g;B^^U'<J+2#'_"%6i+,h#*C<G`JeVXU^9Z6qE2MU'P"V[+Jg^K_Q-0.:1$HhRS<>^UIB5-?T>sP>OJ"ZcBHlssXHfZ_T#F;AUHN_-ekK3=:C,aZr1LX8O@ZJ,\B\/?M((?"_;V8.c2?1CD4s]k'$sq*F>kdiX*VVe.*C/I,cG4e)8/7c+eL5uX@>''JDWtZ@3d+^V-k$3332D!5_$WObn&<;l#e-0:m?D@+,tMZ`Jd0deOWe#&=)hm-AQJ4PeqQDNQ&C,ZmpsFQjM5hU8fBg:pM!@<Fj)0YrcgOD7!O0<dB&.ep5QG`ob-5KER3s=]t;6&$@lUC2VhHDLTQa_)G%K,O0gl@jskTJKZeIe/ZMA]Q+Z-,Bg7I)flO^JO-C[_LPWGbRl_qf!DX$g?ses@#WRCIp0juMAA//)GL<RJS4p/"%+qg-X*I6&Ur:d'$JIT<0\@T^`][MHQ9n3DOQ-]\AWq4ElO(X*3eu7_eBc`Wp'M->uRgS0jNboc&Et+0lASe""'*K9U<N17r5'0B2gas;X/hKV4,t[WKB?!Zs:&`[;22dH-76HXRbC\IIh+.7="3nr#%GJ\r1e--N>.jE6h8EmuW/:b6D_$4YPYbbt9'@2l&5SBWFT$I5!G7XoLU0c:>X3OgkZgp79^SL6PYq9n&V-^&UCp-_qVOPO-'PWUDgHe!/%LQ`&+A&;MEPL@N)$kS[D="XNArRLeUmXVP\0BT2Vu\'iG?=6d2VmaASq;G<Z<W3_bto3n]G#8IiYI6>LsB2o`0'2e9_'"_&([A<8i8Ipeicdd'o[qa"V<qbq!]N1?-[c3k#@;A$EXkU4lVD_o)I4UhJd*I%%';q`E^]/S*$@45=LgggWe`].5!_*O@`J=dSE89Z'Bk%?!;o4oq#P,Wl[756#,&E1ceqm&_6#tr/ht7pe@9a59`k"TKXlf"t;kn].rRV14rWP=K%)2~>endstream
 endobj
 xref
-0 23
+0 16
 0000000000 65535 f 
 0000000061 00000 n 
 0000000102 00000 n 
 0000000209 00000 n 
 0000000321 00000 n 
 0000000526 00000 n 
-0000000731 00000 n 
-0000000816 00000 n 
-0000001123 00000 n 
-0000001194 00000 n 
-0000001353 00000 n 
-0000001450 00000 n 
-0000001554 00000 n 
-0000001679 00000 n 
-0000001786 00000 n 
-0000001890 00000 n 
-0000002031 00000 n 
-0000002144 00000 n 
-0000002265 00000 n 
-0000002369 00000 n 
-0000002459 00000 n 
-0000002525 00000 n 
-0000004622 00000 n 
+0000000611 00000 n 
+0000000863 00000 n 
+0000000934 00000 n 
+0000001069 00000 n 
+0000001160 00000 n 
+0000001303 00000 n 
+0000001405 00000 n 
+0000002126 00000 n 
+0000002221 00000 n 
+0000002281 00000 n 
 trailer
 <<
 /ID 
-[<46fab34110259d18bc493b9ec866fc04><46fab34110259d18bc493b9ec866fc04>]
+[<ae2a2c44bfc9a0e76609699832dd83f9><ae2a2c44bfc9a0e76609699832dd83f9>]
 % ReportLab generated PDF document -- digest (opensource)
 
-/Info 7 0 R
-/Root 6 0 R
-/Size 23
+/Info 6 0 R
+/Root 5 0 R
+/Size 16
 >>
 startxref
-6234
+3898
 %%EOF
